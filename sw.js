@@ -1,6 +1,6 @@
 // Keeps a copy of the game on the device so it opens without internet.
-const NAME = 'hunt-v1';
-const FILES = ["./", "index.html", "lessons.js", "fonts/lilita-one-0.woff2", "fonts/nunito-sans-1.woff2"];
+const NAME = 'hunt-v2';
+const FILES = ["./", "index.html", "lessons.js", "answers/", "fonts/lilita-one-0.woff2", "fonts/nunito-sans-1.woff2"];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
